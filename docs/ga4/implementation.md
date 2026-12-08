@@ -26,11 +26,11 @@ Items marked **TODO** are filled in when the underlying work is merged.
 
 ## IA3 recommendation
 
-- Recommendation: **TODO**
-- Contributor: **TODO**
-- Why selected: **TODO**
-- Outcome (implemented, adapted or rejected): **TODO**
-- Evidence: **TODO**
+- **Recommendation:** Verify that the selected daily forecast limit survives a temporary Open-Meteo connection failure when saving the option triggers a reload.
+- **Contributor:** Harika.
+- **Why selected:** A user who selects “3 days” expects that choice to survive an outage. A forecast could return successfully with all seven days and still violate that preference.
+- **Outcome:** Adapted. Jacob’s tests verify recovery after a failed reload and separately verify a saved three-day limit on startup. Whether a newly saved limit survives the failed reload remains unverified.
+- **Evidence:** [Merged PR #25](https://github.com/SEP-HA-GROUP11/core/pull/25) and its [startup and recovery tests](https://github.com/SEP-HA-GROUP11/core/blob/44b2761342d896cc72961abad56a633ac7f225cf/tests/components/open_meteo/test_lifecycle.py#L23-L201).
 
 ## Initial-setup change
 

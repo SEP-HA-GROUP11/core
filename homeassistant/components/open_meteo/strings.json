@@ -27,6 +27,7 @@
     "forecast_days": {
       "options": {
         "3": "3 days",
+        "5": "5 days",
         "all": "All available"
       }
     }

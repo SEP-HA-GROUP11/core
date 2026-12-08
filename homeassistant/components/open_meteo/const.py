@@ -22,6 +22,7 @@ DEFAULT_FORECAST_DAYS = "all"
 FORECAST_DAY_LIMITS: dict[str, int | None] = {
     DEFAULT_FORECAST_DAYS: None,
     "3": 3,
+    "5": 5,
 }
 
 LOGGER = logging.getLogger(__package__)

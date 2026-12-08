@@ -16,10 +16,19 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 
+@pytest.mark.parametrize(
+    ("forecast_days", "expected_count"),
+    [
+        pytest.param("3", 3, id="three-days"),
+        pytest.param("5", 5, id="five-days"),
+    ],
+)
 @pytest.mark.freeze_time("2021-11-24T03:00:00+00:00")
 async def test_initial_setup_forecast_days_service(
     hass: HomeAssistant,
     mock_open_meteo: AsyncMock,
+    forecast_days: str,
+    expected_count: int,
 ) -> None:
     """Test that the forecast limit selected during setup affects daily output."""
 
@@ -35,7 +44,7 @@ async def test_initial_setup_forecast_days_service(
         result["flow_id"],
         user_input={
             CONF_ZONE: ENTITY_ID_HOME,
-            CONF_FORECAST_DAYS: "3",
+            CONF_FORECAST_DAYS: forecast_days,
         },
     )
 
@@ -44,7 +53,7 @@ async def test_initial_setup_forecast_days_service(
     config_entry = result["result"]
 
     assert config_entry.data == {CONF_ZONE: ENTITY_ID_HOME}
-    assert config_entry.options == {CONF_FORECAST_DAYS: "3"}
+    assert config_entry.options == {CONF_FORECAST_DAYS: forecast_days}
 
     await hass.async_block_till_done()
 
@@ -61,4 +70,4 @@ async def test_initial_setup_forecast_days_service(
 
     forecasts = response["weather.test_home"]["forecast"]
 
-    assert len(forecasts) == 3
+    assert len(forecasts) == expected_count

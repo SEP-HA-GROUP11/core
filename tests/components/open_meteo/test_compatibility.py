@@ -67,6 +67,7 @@ async def test_legacy_entry_without_forecast_days_option(
     assert len(hourly_forecasts) > 0
     assert CONF_FORECAST_DAYS not in legacy_entry.options
 
+
 @pytest.mark.freeze_time("2021-11-24T03:00:00+00:00")
 async def test_legacy_entry_matches_explicit_all_option(
     hass: HomeAssistant,
@@ -102,11 +103,11 @@ async def test_legacy_entry_matches_explicit_all_option(
     legacy_entry.add_to_hass(hass)
     explicit_all_entry.add_to_hass(hass)
 
-    if legacy_entry.state is ConfigEntryState.NOT_LOADED:
-        assert await hass.config_entries.async_setup(legacy_entry.entry_id)
-    if explicit_all_entry.state is ConfigEntryState.NOT_LOADED:
-        assert await hass.config_entries.async_setup(explicit_all_entry.entry_id)
+    assert await hass.config_entries.async_setup(legacy_entry.entry_id)
     await hass.async_block_till_done()
+
+    assert legacy_entry.state is ConfigEntryState.LOADED
+    assert explicit_all_entry.state is ConfigEntryState.LOADED
 
     assert legacy_entry.state is ConfigEntryState.LOADED
     assert explicit_all_entry.state is ConfigEntryState.LOADED
